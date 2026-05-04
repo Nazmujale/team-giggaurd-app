@@ -1,0 +1,39 @@
+2026-05-04T03:12:12.572+01:00  WARN 5512 --- [gig-guard-dev] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=3h18s90ms665µs801ns).
+2026-05-04T09:58:37.509+01:00  WARN 5512 --- [gig-guard-dev] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=6h46m35s744ms149µs999ns).
+2026-05-04T10:26:27.680+01:00  INFO 5512 --- [gig-guard-dev] [SpringApplicationShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
+2026-05-04T10:26:27.754+01:00  INFO 5512 --- [gig-guard-dev] [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
+2026-05-04T10:26:27.867+01:00  INFO 5512 --- [gig-guard-dev] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-05-04T10:26:28.046+01:00  INFO 5512 --- [gig-guard-dev] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-05-04T10:26:28.081+01:00  INFO 5512 --- [gig-guard-dev] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-05-04T10:27:04.769+01:00  INFO 29684 --- [gig-guard-dev] [main] c.gg.gigguarddev.GigGuardDevApplication  : Starting GigGuardDevApplication using Java 21.0.10 with PID 29684 (C:\Users\savit\IdeaProjects\gig-guard-dev\build\classes\java\main started by savit in C:\Users\savit\IdeaProjects\gig-guard-dev)
+2026-05-04T10:27:04.773+01:00  INFO 29684 --- [gig-guard-dev] [main] c.gg.gigguarddev.GigGuardDevApplication  : No active profile set, falling back to 1 default profile: "default"
+2026-05-04T10:27:06.852+01:00  INFO 29684 --- [gig-guard-dev] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-05-04T10:27:07.046+01:00  INFO 29684 --- [gig-guard-dev] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 169 ms. Found 3 JPA repository interfaces.
+2026-05-04T10:27:08.154+01:00  INFO 29684 --- [gig-guard-dev] [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-05-04T10:27:08.179+01:00  INFO 29684 --- [gig-guard-dev] [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-05-04T10:27:08.179+01:00  INFO 29684 --- [gig-guard-dev] [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.54]
+2026-05-04T10:27:08.285+01:00  INFO 29684 --- [gig-guard-dev] [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-05-04T10:27:08.286+01:00  INFO 29684 --- [gig-guard-dev] [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 3340 ms
+2026-05-04T10:27:08.713+01:00  INFO 29684 --- [gig-guard-dev] [main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-05-04T10:27:08.931+01:00  INFO 29684 --- [gig-guard-dev] [main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.49.Final
+2026-05-04T10:27:09.039+01:00  INFO 29684 --- [gig-guard-dev] [main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-05-04T10:27:09.856+01:00  INFO 29684 --- [gig-guard-dev] [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-05-04T10:27:09.953+01:00  INFO 29684 --- [gig-guard-dev] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-05-04T10:27:10.430+01:00  INFO 29684 --- [gig-guard-dev] [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.sqlite.jdbc4.JDBC4Connection@4e8598d9
+2026-05-04T10:27:10.436+01:00  INFO 29684 --- [gig-guard-dev] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-05-04T10:27:10.530+01:00  INFO 29684 --- [gig-guard-dev] [main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 3.46
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-05-04T10:27:12.530+01:00  INFO 29684 --- [gig-guard-dev] [main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-05-04T10:27:12.611+01:00  INFO 29684 --- [gig-guard-dev] [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-05-04T10:27:13.278+01:00  WARN 29684 --- [gig-guard-dev] [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-05-04T10:27:14.019+01:00  INFO 29684 --- [gig-guard-dev] [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2026-05-04T10:27:14.031+01:00  INFO 29684 --- [gig-guard-dev] [main] c.gg.gigguarddev.GigGuardDevApplication  : Started GigGuardDevApplication in 10.609 seconds (process running for 12.405)
+2026-05-04T10:41:34.281+01:00  INFO 29684 --- [gig-guard-dev] [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-05-04T10:41:34.282+01:00  INFO 29684 --- [gig-guard-dev] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-05-04T10:41:34.286+01:00  INFO 29684 --- [gig-guard-dev] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 3 ms
