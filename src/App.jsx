@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import { useEffect, useState } from 'react'
 // import reactLogo from './assets/react.svg'
 // import viteLogo from './assets/vite.svg'
@@ -5,11 +6,16 @@ import { useEffect, useState } from 'react'
 import { User, Power, ShieldCheck } from "lucide-react";
 import { Link } from 'react-router-dom';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
+=======
+import { useState } from 'react'
+
+>>>>>>> 810ab3f9b04fcf7031cb81a8a83842ea3652faa2
 import './App.css'
 import BillingSummary from './pages/BillingSummary';
 import PolicyDetailPage from './pages/PolicyDetailPage';
 import ProfilePage from './pages/ProfilePage';
 
+<<<<<<< HEAD
 const Dashboard=()=>{
   const [isActive,setIsActive]=useState(true);// default to  active as per my image
   const [seconds, setSeconds]= useState(15158);// 04:12:38 in seconds
@@ -119,3 +125,15 @@ const Dashboard=()=>{
 };
 
 export default Dashboard;
+=======
+function App() {
+  
+  return (
+    <>
+      
+    </>
+  )
+}
+
+export default App
+>>>>>>> 810ab3f9b04fcf7031cb81a8a83842ea3652faa2
