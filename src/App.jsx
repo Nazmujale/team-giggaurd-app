@@ -1,122 +1,121 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
+import { useEffect, useState } from 'react'
+// import reactLogo from './assets/react.svg'
+// import viteLogo from './assets/vite.svg'
+// import heroImg from './assets/hero.png'
+import { User, Power, ShieldCheck } from "lucide-react";
+import { Link } from 'react-router-dom';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import './App.css'
+import BillingSummary from './pages/BillingSummary';
+import PolicyDetailPage from './pages/PolicyDetailPage';
+import ProfilePage from './pages/ProfilePage';
 
-function App() {
-  const [count, setCount] = useState(0)
+const Dashboard=()=>{
+  const [isActive,setIsActive]=useState(true);// default to  active as per my image
+  const [seconds, setSeconds]= useState(15158);// 04:12:38 in seconds
+
+  useEffect(()=>{
+    let interval=null;
+    if(isActive){
+      interval=setInterval(()=>{
+        setSeconds((prev)=> prev+1);
+      },1000);
+    }
+    return()=>clearInterval(interval);
+  },[isActive]);
+
+  // Convert seconds to HH:MM:SS
+  const formatTime = (total) => {
+    const h = Math.floor(total / 3600).toString().padStart(2, '0');
+    const m = Math.floor((total % 3600) / 60).toString().padStart(2, '0');
+    const s = (total % 60).toString().padStart(2, '0');
+    return { h, m, s };
+  };
+
+  const time = formatTime(seconds);
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
+    <div className="app-container"style={{ display: 'flex', minHeight: '100vh' }}>
+      
+      {/* Sidebar Navigation */}
+       <aside className="sidebar">
+        <div className="logo-section">
+          <h1 className="logo-text">Gig Guard</h1>
+          <p className="logo-subtext">On-Demand Insurance</p>
         </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+            {/* DASHBOARDS PROPERTIES */}
+        <nav className="nav-menu">
+          <div className="nav-item active">Dashboard</div>
+          <Link to ="/policyDetailPage" className='nav-item'>Policy Details</Link>
+          <div className="nav-item ">Work History</div>
+          <Link to="/billingSummary" className="nav-item">
+  Billing
+</Link>
+        </nav>
+        </aside>
+                {/* MAIN CONTENT AREA */}
+                <main className="main-content" style={{ flex: 1 ,backgroundColor: '#f8fafc' }}>
+                  {/* GLOBAL HEADER - This stays visible regardless of the route */}
+                 <header className='top-bar' style={{ display: 'flex', justifyContent: 'flex-end', padding: '20px 40px' }}>
+                 <Link to="/profilePage" style={{ textDecoration: 'none', color: 'inherit' }}>
+                 <div className='user-profile' style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer' }}>
+                    <User size={20} color="#555" />
+                     <span>Alice</span>
+                     </div>
+                     </Link>
+                   </header>                
+                  <Routes>
+                    {/* This route shows your main dashboard timer */}
+                      <Route path="/" element={<>
+                   <section className={`status-card ${isActive ? 'active' : 'inactive'}`}>
+                    <div className='status-header'>
+                      <div className='toggle-switch' onClick={()=>setIsActive(!isActive)}>
+                        <div className={`toggle-bead ${isActive ? 'right' : 'left'}`}></div>
+                       </div>
+                      <span className='insured-label'>Insured status</span>
+                    </div>
+                    <div className="hero-section">
+                      <h2 className="status-title">
+                        {isActive ? 'YOUR COVERAGE IS ACTIVE.' : 'YOUR COVERAGE IS INACTIVE'}
+                      </h2>
+                      <div className="timer-display">
+              <div className="timer-group">
+                <span className="time-val">{time.h}</span>
+                <span className="time-label">hours</span>
+              </div>
+              <span className="timer-separator">:</span>
+              <div className="timer-group">
+                <span className="time-val">{time.m}</span>
+                <span className="time-label">minutes</span>
+              </div>
+              <span className="timer-separator">:</span>
+              <div className="timer-group">
+                <span className="time-val">{time.s}</span>
+                <span className="time-label">seconds</span>
+              </div>
+            </div>
+            <button className="stop-button" onClick={() => setIsActive(false)}>
+              <span className="stop-label">STOP WORK</span>
+              <div className="pause-icon">
+                <span></span>
+                <span></span>
+              </div>
+            </button>
+                    </div>
+                   </section>
+                   </>
+                   }/>
+                  
+          <Route path ="/profilePage" element={<ProfilePage />} />
+          <Route path="/billingSummary" element={<BillingSummary />} />
+          <Route path = "/policyDetailPage" element={<PolicyDetailPage/>}/>
 
-      <div className="ticks"></div>
+                </Routes>
+                </main>
+                </div>
+                  
+                
+  );
+};
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
-}
-
-export default App
+export default Dashboard;

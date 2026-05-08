@@ -1,0 +1,117 @@
+.policy-page {
+  font-family: 'Inter', sans-serif;
+    background-color: #edc584;
+  min-height: 100vh;
+  width: 100%;
+  padding: 40px;
+  box-sizing: border-box;
+
+}
+
+.policy-wrapper {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.policy-card {
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+  margin-top: 30px;
+}
+
+.policy-status-banner {
+  background-color: #ecfdf5;
+  color: #059669;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 14px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.policy-content {
+  padding: 32px;
+}
+
+.policy-main-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.policy-main-info h2 {
+  font-size: 32px;
+  color: #1e293b;
+  margin: 5px 0 0 0;
+  font-family: monospace;
+}
+
+.rate-badge {
+  background-color: #dbeafe;
+  color: #1e40af;
+  padding: 10px 20px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.divider {
+  border: 0;
+  border-top: 1px solid #f1f5f9;
+  margin: 24px 0;
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+.detail-item {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.detail-icon {
+  color: #64748b;
+  background: #f8fafc;
+  padding: 10px;
+  border-radius: 10px;
+}
+
+.detail-label {
+  display: block;
+  font-size: 12px;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.detail-value {
+  display: block;
+  font-size: 16px;
+  color: #334155;
+  font-weight: 600;
+}
+
+.policy-footer {
+  background-color: #f8fafc;
+  padding: 20px 32px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.policy-footer p {
+  font-size: 13px;
+  color: #94a3b8;
+  text-align: center;
+  margin: 0;
+}
