@@ -5,7 +5,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/policies")
+@RequestMapping("/api/policy")
 @CrossOrigin(origins = "*")
 public class PolicyController {
 
@@ -30,4 +30,23 @@ public class PolicyController {
     public List<PolicyDetail> getAllPolicies() {
         return policyRepository.findAll();
     }
+
+    @GetMapping("/policyDetail/{userId}")
+    public PolicyDetailDTO getPolicyDetail(@PathVariable Long userId)
+    {
+        System.out.println(userId);
+        PolicyDetail policyDetail= policyRepository.findByUserUserId(userId);
+        System.out.println(policyDetail);
+        PolicyDetailDTO policyDetailDTO = new PolicyDetailDTO();
+        policyDetailDTO.setPolicyNumber(policyDetail.getPolicyNumber());
+        policyDetailDTO.setUserName(policyDetail.getUser().getFirstName());
+        policyDetailDTO.setOccupation(policyDetail.getOccupation());
+        policyDetailDTO.setStartDate(policyDetail.getStartDate());
+        policyDetailDTO.setEndDate(policyDetail.getEndDate());
+        policyDetailDTO.setHourlyRate(policyDetail.getHourlyRate());
+        System.out.println(policyDetailDTO);
+        return policyDetailDTO;
+
+    }
+
 }

@@ -8,7 +8,7 @@ Accept: application/json
 ### 2. End the Insurance Session
 # Replace the '1' with the ID you get back from the Start request
 # This simulates clicking "Stop Shift"
-POST http://localhost:8080/api/sessions/stop/302
+POST http://localhost:8080/api/sessions/stop/1
 Accept: application/json
 
 ###
@@ -23,28 +23,41 @@ POST http://localhost:8080/api/users
 Content-Type: application/json
 
 {
-  "firstName": "Alice",
+  "firstName": "Dylan",
   "lastName": "SecondUser",
-  "email": "alice@example.com",
-  "city": "Dublin",
-  "eircode": "D03 X456"
+  "email": "spongebob@example.com",
+  "city": "west town",
+  "eircode": "D89 5674"
 }
 
 ### 2. Create a Policy for that User
-POST http://localhost:8080/api/policies?userId=2
+POST http://localhost:8080/api/policies?userId=3
 Content-Type: application/json
 
 {
-  "policyNumber": "POL-123",
-  "occupation": "Delivery Driver",
-  "hourlyRate": 20,
+  "policyNumber": "POL-432",
+  "occupation": "Delivery driver",
+  "hourlyRate": 30,
   "startDate": "2026-05-03T20:00:00",
   "endDate": "2027-05-03T20:00:00"
 }
+### 3. Get Policy detail based on user
+
+GET http://localhost:8080/api/policy/policyDetail/1
+Content-Type: application/json
+
+### Get profile detail based on user
+GET http://localhost:8080/api/profile/1
+Content-Type: application/json
 
 ### 3. Start a Shift (Linked to User 1 and Policy GG-2026-99)
-POST http://localhost:8080/api/sessions/start?userId=2&policyNumber=POL-123
+POST http://localhost:8080/api/sessions/start?userId=1&policyNumber=POL-124
 
 ### Get Work History for Sarah (User ID 1)
 GET http://localhost:8080/api/sessions/user/2
+Accept: application/json
+################################
+
+### 4. Billing summary User {userid}
+GET http://localhost:8080/api/billing/user/2
 Accept: application/json
