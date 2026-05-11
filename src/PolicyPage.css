@@ -1,0 +1,131 @@
+.policy-page {
+    padding: 40px 20px;
+    background-color: #f8f9fa;
+    min-height: 100vh;
+    font-family: 'Inter', sans-serif;
+}
+
+.policy-wrapper {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.page-header {
+    margin-bottom: 30px;
+}
+
+.page-header h1 {
+    font-size: 2rem;
+    color: #1a1a1a;
+    margin-bottom: 8px;
+}
+
+.page-header p {
+    color: #666;
+}
+
+.policy-card {
+    background: white;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.policy-status-banner {
+   background-color: #ecfdf5; /* Soft Green */
+    color: var(--success-green);
+    padding: 14px 24px;
+    font-weight: 700;
+    border-bottom: 1px solid #d1fae5;
+}
+
+.policy-content {
+    padding: 32px;
+}
+
+.policy-main-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.info-group label {
+    display: block;
+    font-size: 0.85rem;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+}
+
+.info-group h2 {
+    font-size: 1.8rem;
+    color: #2c3e50;
+    margin: 0;
+}
+
+.rate-badge {
+    background-color: #eff6ff;
+    color: var(--accent-blue);
+    padding: 8px 16px;
+    border-radius: 99px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.divider {
+    margin: 24px 0;
+    border: 0;
+    border-top: 1px solid #eee;
+}
+
+.details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+.detail-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.detail-icon {
+    color: #94a3b8;
+}
+
+.detail-label {
+    color: #64748b;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.detail-value {
+    display: block;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.policy-footer {
+    background-color: #fcfcfc;
+    padding: 16px 32px;
+    border-top: 1px solid #f0f0f0;
+    text-align: center;
+}
+
+.policy-footer p {
+    font-size: 0.8rem;
+    color: #999;
+    margin: 0;
+}
+
+.loading-state, .error-state {
+    text-align: center;
+    padding: 50px;
+    font-size: 1.2rem;
+    color: #666;
+}

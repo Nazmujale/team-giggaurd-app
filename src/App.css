@@ -1,7 +1,10 @@
 
 :root {
-  --primary-green: #2ecc71;
-  --bg-light: #f4f7f9;
+  /* Brand Colors from Presentation */
+  --primary-navy: #0f172a;    /* Deep professional background */
+  --accent-blue: #3b82f6;     /* Main action color */
+  --success-green: #10b981;   /* Active coverage color */
+  --bg-light: #f8fafc;        /* Main background */
   --sidebar-w: 260px;
 }
 
@@ -9,33 +12,31 @@ body {
   margin: 0;
   font-family: 'Inter', sans-serif;
   background-color: var(--bg-light);
-  color: #003366;
-
+  color: var(--primary-navy);
 }
 
 .app-container {
   display: flex;
-  height: 70vh;
+  height: 100vh;
+  overflow: hidden;
 }
 
 /* Sidebar Styling */
 .sidebar {
   width: var(--sidebar-w);
-  background: white;
+  background: #7C749B; /* Dark sidebar as per presentation */
   padding: 40px 20px;
-  border-right: 1px solid #e0e0e0;
-  background-color: #e4d0d6;
-  min-height: 100vh;
-  box-sizing: border-box; 
-  margin: 20px 20px;
+  color: white;
+  height: 100vh;
 }
 
 .logo-text { font-size: 24px; 
-  font-weight: 800; 
-  margin-bottom: 0;
-  color: #003366;
+  color: white;
+  font-weight: 800;
+  letter-spacing: -1px;
  }
-.logo-subtext { font-size: 12px; color: black; margin-top: 4px; }
+
+.logo-subtext { font-size: 12px; color: white; margin-top: 4px; }
 
 .nav-menu { margin-top: 50px; }
 .nav-item {
@@ -53,12 +54,34 @@ body {
   color: black;
 }
 
+
+
+/* Updated Tab Colors */
+.nav-link {
+  color: #94a3b8 !important; /* Muted gray for inactive */
+  margin-bottom: 8px;
+  border-radius: 8px !important;
+}
+
+.nav-link.active {
+  background-color:#FACB83!important; /* Vibrant blue for active */
+  color: white !important;
+  font-weight: 600;
+}
+
+.nav-link:hover:not(.active) {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: white !important;
+}
+
 /* Main Area */
 .main-content {
-  flex: 1;
+  flex: 1;/* This ensures it fills the space next to the sidebar */
+  background-color: #edc584; /* Set your Gig Guard gold globally here */
   padding: 40px;
-  display: flex;
-  flex-direction: column;
+  overflow-y: auto;
+  /* display: flex;
+  flex-direction: column; */
 }
 
 .top-bar {
@@ -85,18 +108,64 @@ body {
   border: 1px solid #dcdcdc;
 }
 
-/* The Green Card */
-.status-card {
-  flex: 1;
-  border-radius: 30px;
-  padding: 50px;
-  position: relative;
-  transition: background 0.5s ease;
-  color: white;
+/* App.css - Profile Dropdown Styling */
+.dropdown-menu {
+  border-radius: 12px !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1) !important;
+  border: 1px solid #e2e8f0 !important;
 }
 
-.status-card.active { background: var(--primary-green); }
-.status-card.inactive { background: #95a5a6; }
+.dropdown-header {
+  font-weight: 700;
+  color: var(--primary-navy);
+  font-size: 0.8rem;
+  letter-spacing: 0.5px;
+}
+
+.dropdown-menu .text-muted {
+  font-size: 0.65rem;
+  letter-spacing: 0.05em;
+  margin-bottom: 2px;
+}
+
+.dropdown-menu strong {
+  color: var(--primary-navy);
+  font-size: 0.9rem;
+}
+
+
+
+
+/* The Green Card */
+.status-card {
+  transition: all 0.4s ease;
+    border-radius: 20px;
+    padding: 40px;
+    text-align: center;
+}
+
+.status-card.active { background: var(--success-green); }
+.status-card.inactive { background-color: #ffffff;
+    border: 1px solid #e2e8f0;}
+
+
+    .status-card.inactive h2, 
+.status-card.inactive .time-val {
+    color: var(--primary-navy) !important;
+}
+
+/* When Active: Brand Blue Background, White Text */
+.status-card.active {
+    background-color: #f1a7aa; /* The blue from your presentation */
+    box-shadow: 0 20px 25px -5px rgba(59, 130, 246, 0.2);
+}
+
+.status-card.active h2, 
+.status-card.active .time-val,
+.status-card.active .time-label,
+.status-card.active .timer-separator {
+    color: #ffffff !important; /* Forces text to be white so it's visible on blue */
+}
 
 .status-header {
   display: flex;
@@ -108,7 +177,8 @@ body {
 .toggle-switch {
   width: 60px;
   height: 30px;
-  background: rgba(255,255,255,0.3);
+  background-color: #cbd5e1; /* Gray when off */
+  /* background: rgba(255,255,255,0.3); */
   border-radius: 20px;
   position: relative;
   cursor: pointer;
@@ -118,6 +188,7 @@ body {
   width: 24px;
   height: 24px;
   background: white;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
   border-radius: 50%;
   position: absolute;
   top: 3px;
@@ -148,7 +219,20 @@ body {
 }
 
 .time-val { font-size: 80px; font-weight: 700; display: block; }
-.time-label { font-size: 14px; opacity: 0.8; }
+.time-label { display: block;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 5px;
+    opacity: 0.8; /* Makes them look professional */ }
+
+    .timer-display {
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    gap: 15px;
+    margin: 30px 0;
+}
 .timer-separator { font-size: 60px; margin-top: -30px; }
 
 /* Stop Button */
@@ -182,6 +266,33 @@ body {
   height: 20px;
   background: #333;
   border-radius: 2px;
+}
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.sidebar {
+  transition: all 0.3s;
+  z-index: 100;
+}
+
+.sidebar .nav-link {
+  color: #333;
+  margin-bottom: 5px;
+  border-radius: 8px;
+}
+
+.sidebar .nav-link.active {
+  background-color: #007bff; /* Primary Blue */
+  color: white;
+}
+
+.main-content {
+  background-color: #f8f9fa;
+  min-height: 100vh;
 }
 
 
@@ -369,4 +480,106 @@ body {
     right: 0;
     border-right-color: var(--border);
   }
+}
+
+
+
+/* App.css - Clean Profile Dropdown */
+.profile-dropdown-menu {
+  border-radius: 12px !important;
+  border: 1px solid #edf2f7 !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1) !important;
+  padding: 1.25rem !important;
+  min-width: 240px !important;
+  margin-top: 10px !important;
+}
+
+.profile-dropdown-header {
+  font-size: 0.7rem !important;
+  font-weight: 800 !important;
+  color: #94a3b8 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  padding: 0 0 12px 0 !important;
+  border-bottom: 1px solid #f1f5f9;
+  margin-bottom: 12px !important;
+}
+
+.profile-info-item {
+  margin-bottom: 12px;
+}
+
+.profile-info-label {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.profile-info-value {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #0f172a; /* Deep Navy */
+}
+
+.profile-policy-badge {
+  background-color: #eff6ff !important;
+  color: #3b82f6 !important;
+  font-weight: 700 !important;
+  padding: 4px 10px !important;
+  border-radius: 6px !important;
+  font-size: 0.8rem !important;
+}
+
+.logout-link {
+  color: #ef4444 !important;
+  font-weight: 600 !important;
+  font-size: 0.9rem !important;
+  padding: 8px 0 0 0 !important;
+  margin-top: 12px !important;
+  border-top: 1px solid #f1f5f9;
+  display: block;
+  text-decoration: none;
+}
+
+.logout-link:hover {
+  background: transparent !important;
+  opacity: 0.8;
+}
+/* Work History Table Customization */
+.table-hover tbody tr:hover {
+    background-color: #f8f9fa; /* Subtle light grey on hover */
+    cursor: default;
+}
+
+.badge {
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-weight: 500;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+}
+
+/* Custom Colors for your Logic */
+.bg-primary { background-color: #007bff !important; } /* Active - Blue */
+.bg-success { background-color: #28a745 !important; } /* Completed - Green */
+.bg-danger  { background-color: #dc3545 !important; } /* Auto Stopped - Red */
+.bg-info    { background-color: #17a2b8 !important; } /* Bonus Period - Teal */
+
+/* Table Row Padding */
+.table td, .table th {
+    vertical-align: middle;
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+/* Make the "Work History" title match the dashboard */
+h3 {
+    color: #333;
+    font-weight: 600;
+    margin-bottom: 20px;
 }

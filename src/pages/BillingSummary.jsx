@@ -7,7 +7,7 @@ const BillingSummary = () => {
   const [loading, setLoading] = useState(true);
 
   // Example ID - this should come from your login session/context
-  const userId = 1;
+  const userId = 2;
 
   useEffect(() => {
     fetch(`http://localhost:8080/api/billing/user/${userId}`)
