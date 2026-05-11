@@ -26,8 +26,18 @@ public class PolicyController {
         return policyRepository.save(policy);
     }
 
-    @GetMapping
     public List<PolicyDetail> getAllPolicies() {
+
         return policyRepository.findAll();
     }
+
+
+    @GetMapping("/user/{userId}")
+    public PolicyDetail getPolicyByUserId(@PathVariable Long userId) {
+        return policyRepository.findAll().stream()
+                .filter(p -> p.getUser().getUserId().equals(userId))
+                .findFirst()
+                .orElseThrow(() -> new RuntimeException("Policy not found for user: " + userId));
+    }
+
 }

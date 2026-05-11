@@ -1,5 +1,6 @@
 package com.gg.gigguarddev;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.Data;
 
@@ -25,5 +26,6 @@ public class User {
 
     // One User can have many policies
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
+    @JsonManagedReference
     private List<PolicyDetail> policies;
 }

@@ -8,7 +8,7 @@ Accept: application/json
 ### 2. End the Insurance Session
 # Replace the '1' with the ID you get back from the Start request
 # This simulates clicking "Stop Shift"
-POST http://localhost:8080/api/sessions/stop/302
+POST http://localhost:8080/api/sessions/stop/1
 Accept: application/json
 
 ###
@@ -23,9 +23,9 @@ POST http://localhost:8080/api/users
 Content-Type: application/json
 
 {
-  "firstName": "Alice",
-  "lastName": "SecondUser",
-  "email": "alice@example.com",
+  "firstName": "Sindhu",
+  "lastName": "V.V",
+  "email": "sindhu@gmail.com",
   "city": "Dublin",
   "eircode": "D03 X456"
 }
@@ -36,7 +36,7 @@ Content-Type: application/json
 
 {
   "policyNumber": "POL-123",
-  "occupation": "Delivery Driver",
+  "occupation": "Singer",
   "hourlyRate": 20,
   "startDate": "2026-05-03T20:00:00",
   "endDate": "2027-05-03T20:00:00"
@@ -47,4 +47,16 @@ POST http://localhost:8080/api/sessions/start?userId=2&policyNumber=POL-123
 
 ### Get Work History for Sarah (User ID 1)
 GET http://localhost:8080/api/sessions/user/2
+Accept: application/json
+
+### 4. Get policy details from policy table
+GET http://localhost:8080/api/policies
+Accept: application/json
+
+### Get policy for a specific user
+GET http://localhost:8080/api/policies/user/2
+Accept: application/json
+
+### Get Billing details of specific user
+GET http://localhost:8080/api/billing/user/2
 Accept: application/json
