@@ -17,7 +17,7 @@ function App(){
     <div className='app-container'>
       <aside className='sidebar'>
         <div className='p-3'>
-          <h5 className='logo-text'>GiG GAURD</h5>
+          <h5 className='logo-text'>GIG GUARD</h5>
           <p className="logo-subtext">On-Demand Insurance</p>
         </div>
         <Nav variant='pills' className='flex-column nav-menu'>

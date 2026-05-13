@@ -63,7 +63,7 @@ const Workhistory = () => {
                              {calculateDuration(session.startTime, session.endTime, session.status)}
                             </td>
 
-                            <td>${session.totalCost.toFixed(2)}</td>
+                            <td>€{session.totalCost.toFixed(2)}</td>
                             <td>
                                 {/* FIX 3: Use the getStatusBadge function to change colors dynamically */}
                                 <span className={`badge ${getStatusBadge(session.status)}`}>

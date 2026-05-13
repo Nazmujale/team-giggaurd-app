@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ShieldCheck, User, Briefcase, Calendar, DollarSign } from 'lucide-react';
+import { ShieldCheck, User, Briefcase, Calendar, Euro} from 'lucide-react';
 import '../PolicyPage.css';
 
 const PolicyPage = () => {
@@ -53,8 +53,8 @@ const PolicyPage = () => {
                                 <h2>{policy.policyNumber}</h2>
                             </div>
                             <div className="rate-badge">
-                                <DollarSign size={18} />
-                                <span>${policy.hourlyRate}/hr</span>
+                                <Euro size={18} />
+                                <span>{policy.hourlyRate}/hr</span>
                             </div>
                         </div>
 

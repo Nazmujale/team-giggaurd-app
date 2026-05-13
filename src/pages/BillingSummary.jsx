@@ -41,7 +41,7 @@ const BillingSummary = () => {
             </div>
             <div className="card-text">
               <span className="label">Total Amount</span>
-              <span className="value">${billingData.totalAmount.toFixed(2)}</span>
+              <span className="value">€{billingData.totalAmount.toFixed(2)}</span>
             </div>
           </div>
 
@@ -89,7 +89,7 @@ const BillingSummary = () => {
                         <CheckCircle size={12} /> {session.status}
                       </span>
                     </td>
-                    <td className="cost-cell">${session.totalCost.toFixed(2)}</td>
+                    <td className="cost-cell">€{session.totalCost.toFixed(2)}</td>
                   </tr>
                 ))}
               </tbody>
