@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: gigguard-api
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/gigguardDB?createDatabaseIfNotExist=true
+    username: root
+    password: JavaDB
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+    hibernate:
+      ddl-auto: update
+
+
